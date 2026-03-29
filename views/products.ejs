@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Products</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .product-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body class="bg-light">
+  <div class="container mt-5">
+    <h1 class="mb-4 text-center">Browse Products</h1>
+
+    <!-- Filters -->
+    <form method="get" action="/products" class="row mb-4">
+      <div class="col-md-3">
+        <select name="category" class="form-select">
+          <option value="">All Categories</option>
+          <option value="Earbuds" <%= selectedCategory==='Earbuds'?'selected':'' %>>Earbuds</option>
+          <option value="Backpacks" <%= selectedCategory==='Backpacks'?'selected':'' %>>Laptop Backpacks</option>
+          <option value="Mouse" <%= selectedCategory==='Mouse'?'selected':'' %>>Mouse</option>
+          <option value="Dresses" <%= selectedCategory==='Dresses'?'selected':'' %>>Dresses</option>
+          <option value="Phones" <%= selectedCategory==='Phones'?'selected':'' %>>Mobile Phones</option>
+          <option value="Watches" <%= selectedCategory==='Watches'?'selected':'' %>>Watches</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <input type="text" name="search" class="form-control" placeholder="Search..." value="<%= searchQuery %>">
+      </div>
+      <div class="col-md-2">
+        <input type="number" name="minPrice" class="form-control" placeholder="Min Price" value="<%= minPrice %>">
+      </div>
+      <div class="col-md-2">
+        <input type="number" name="maxPrice" class="form-control" placeholder="Max Price" value="<%= maxPrice %>">
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Filter</button>
+      </div>
+    </form>
+
+    <!-- Product Grid -->
+    <div class="row">
+      <% products.forEach(product => { %>
+        <div class="col-md-3 mb-4">
+          <div class="card h-100 shadow-sm product-card">
+            <img src="<%= product.image %>" class="card-img-top" alt="<%= product.name %>" style="height:200px;object-fit:cover;">
+            <div class="card-body">
+              <h5 class="card-title"><%= product.name %></h5>
+              <p class="card-text"><%= product.description %></p>
+              <p class="fw-bold">₹<%= product.price %></p>
+              <span class="badge bg-secondary"><%= product.category %></span>
+              <% if (product.stock > 0) { %>
+                <span class="badge bg-success">In Stock</span>
+              <% } else { %>
+                <span class="badge bg-danger">Out of Stock</span>
+              <% } %>
+              <div class="mt-3">
+                <a href="/products/<%= product.id %>" class="btn btn-sm btn-outline-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Product</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    h1 {
+      color: #0d6efd;
+      font-weight: 700;
+      animation: fadeInDown 0.8s ease;
+    }
+    .card {
+      border: none;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      transform: translateY(20px);
+      animation: slideUp 0.6s ease forwards;
+    }
+    .form-label {
+      font-weight: 500;
+      color: #495057;
+    }
+    .form-control {
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+    .form-control:focus {
+      border-color: #0d6efd;
+      box-shadow: 0 0 12px rgba(13,110,253,.25);
+      transform: scale(1.02);
+    }
+    .btn {
+      border-radius: 10px;
+      padding: 10px 22px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    .btn-success {
+      background: linear-gradient(135deg, #198754, #20c997);
+      border: none;
+    }
+    .btn-success:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 14px rgba(25,135,84,0.3);
+    }
+    .btn-secondary {
+      background: linear-gradient(135deg, #6c757d, #adb5bd);
+      border: none;
+    }
+    .btn-secondary:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 14px rgba(108,117,125,0.3);
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <h1 class="mb-4 text-center">Edit Product</h1>
+
+    <form action="/admin/products/<%= product.id %>/update" method="POST" class="card p-4 shadow-sm">
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input type="text" name="name" class="form-control" value="<%= product.name %>" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <input type="text" name="description" class="form-control" value="<%= product.description %>" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Price</label>
+        <input type="number" name="price" class="form-control" value="<%= product.price %>" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Stock</label>
+        <input type="number" name="stock" class="form-control" value="<%= product.stock %>" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Image URL</label>
+        <input type="text" name="image" class="form-control" value="<%= product.image %>">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Category</label>
+        <input type="text" name="category" class="form-control" value="<%= product.category %>">
+      </div>
+      <div class="d-flex justify-content-between">
+        <button type="submit" class="btn btn-success">Update Product</button>
+        <a href="/admin/dashboard" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
